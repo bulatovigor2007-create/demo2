@@ -39,10 +39,3 @@ build/
 .DS_Store
 
 
-target/
-out/
-.idea/
-*.iml
-.DS_Store
-*.log
-*.class
