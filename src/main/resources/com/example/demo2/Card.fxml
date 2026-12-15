@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="200.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo2.cardController">
+   <children>
+      <ImageView fx:id="img" fitHeight="211.0" fitWidth="230.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../picture.png" />
+         </image></ImageView>
+      <Label fx:id="txtCategory" layoutX="257.0" layoutY="43.0" text="Категория">
+         <font>
+            <Font name="Calibri" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="txtCount" layoutX="255.0" layoutY="74.0" text="Количество">
+         <font>
+            <Font name="Calibri" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="txtSostav" layoutX="255.0" layoutY="114.0" text="Состав" />
+      <Label fx:id="txtManName" layoutX="394.0" layoutY="14.0" text="Производство+Наименование">
+         <font>
+            <Font name="Calibri" size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="txtPrice" layoutX="864.0" layoutY="83.0" text="Цена">
+         <font>
+            <Font name="Calibri" size="25.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

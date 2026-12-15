@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo2.korzinaController">
+   <children>
+      <AnchorPane prefHeight="200.0" prefWidth="1000.0" style="-fx-background-color: D2F6E7;">
+         <children>
+            <Label layoutX="451.0" layoutY="82.0" text="Корзина">
+               <font>
+                  <Font name="Calibri" size="31.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnExit" layoutX="840.0" layoutY="88.0" mnemonicParsing="false" onAction="#onExit" style="-fx-background-color: #70B2AF;" text="Выход">
+               <font>
+                  <Font name="Calibri" size="21.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <ListView fx:id="listview" layoutY="200.0" prefHeight="469.0" prefWidth="1000.0" />
+      <AnchorPane layoutY="668.0" prefHeight="132.0" prefWidth="1000.0" style="-fx-background-color: D2F6E7;">
+         <children>
+            <Button fx:id="btnZak" layoutX="463.0" layoutY="48.0" mnemonicParsing="false" onAction="#onZak" style="-fx-background-color: #70B2AF;" text="Заказать">
+               <font>
+                  <Font name="Calibri" size="20.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

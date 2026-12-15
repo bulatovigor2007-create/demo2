@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo2.spisokOrderController">
+   <children>
+      <AnchorPane layoutX="-3.0" prefHeight="200.0" prefWidth="1006.0" style="-fx-background-color: #D2F6E7;">
+         <children>
+            <Label layoutX="306.0" layoutY="83.0" text="Просмотр списка товаров в заказе">
+               <font>
+                  <Font name="Calibri" size="30.0" />
+               </font>
+            </Label>
+            <Button fx:id="btnExit" layoutX="871.0" layoutY="83.0" mnemonicParsing="false" onAction="#onExit" style="-fx-background-color: #70B2AF;" text="Выйти">
+               <font>
+                  <Font name="Calibri" size="24.0" />
+               </font>
+            </Button>
+            <DatePicker fx:id="txtDate" layoutX="290.0" layoutY="161.0" onAction="#onDate" />
+            <Label layoutX="79.0" layoutY="162.0" text="Редактировать дату">
+               <font>
+                  <Font name="Calibri" size="20.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="-6.0" layoutY="686.0" prefHeight="114.0" prefWidth="1013.0" style="-fx-background-color: #D2F6E7;">
+         <children>
+            <Button fx:id="btnAdd" layoutX="255.0" layoutY="45.0" mnemonicParsing="false" onAction="#onAdd" style="-fx-background-color: #70B2AF;" text="Добавить">
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnRemove" layoutX="507.0" layoutY="45.0" mnemonicParsing="false" onAction="#onRemove" style="-fx-background-color: #70B2AF;" text="Удалить">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <ListView fx:id="listview" layoutY="200.0" prefHeight="485.0" prefWidth="1007.0" />
+   </children>
+</AnchorPane>
