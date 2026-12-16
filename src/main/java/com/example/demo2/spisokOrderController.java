@@ -31,6 +31,12 @@ public class spisokOrderController {
     ArrayList<Korzina> arrayList = new ArrayList<>();
 
     public void initialize() throws Exception {
+        if(Service.user.getRole().equals("Менеджер")){
+            txtDate.setVisible(false);
+            btnRemove.setVisible(false);
+        }
+
+
         loadSpisok();
         loadListView();
     }

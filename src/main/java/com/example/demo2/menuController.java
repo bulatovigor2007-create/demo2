@@ -142,6 +142,7 @@ public class menuController {
         if(Service.user == null){
             txtRole.setText("Гость");
             txtFIO.setVisible(false);
+            btnOrder.setVisible(false);
 
         }
         else {
@@ -150,6 +151,11 @@ public class menuController {
                 filtrCombo.setVisible(true);
                 searchText.setVisible(true);
                 btnKorzina.setVisible(true);
+                btnOrder.setVisible(false);
+            }
+            else{
+                searchText.setVisible(true);
+                btnOrder.setVisible(true);
             }
             String role = Service.user.getRole();
             String full_name = Service.user.getFull_name();
