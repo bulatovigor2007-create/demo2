@@ -62,6 +62,12 @@ public class productViewController {
     public void initialize() throws Exception {
         loadSize();
         loadProductCard();
+        if(Service.user.getRole().equals("Авторизованный пользователь")){
+            btnPozition.setVisible(false);
+        }
+        else{
+            btnAdd.setVisible(false);
+        }
 
     }
 

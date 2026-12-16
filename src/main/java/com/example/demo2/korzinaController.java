@@ -77,6 +77,12 @@ public class korzinaController {
             String query1 = String.format("insert into order_items values \n" +
                     "(%d,%d,%d,%d)", nextId,ziId,zk.getCount(),zk.getItog());
             dbHandler.executeUpdate(query1);
+            String query3 =String.format("update stock_items si\n" +
+                    " set quantity = quantity - %d\n" +
+                    " from \"size\" s \n" +
+                    " where si.product_id = %d and s.id = si.\"size\" and s.\"size\" = %s",zk.getCount(),
+                    zk.getId(),zk.getSize());
+            dbHandler.executeUpdate(query3);
         }
         Service.zakazlist.clear();
         service.showAlert("Уведомление", "Заказ отправлен", 2);

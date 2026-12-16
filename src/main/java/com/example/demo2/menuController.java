@@ -218,7 +218,10 @@ public class menuController {
     }
 
     public void onClick(MouseEvent mouseEvent) throws IOException {
-        if(mouseEvent.getClickCount()>1) {
+        if(Service.user == null){
+            service.showAlert("Нельзя","Нет прав",1);
+        }
+        else if(mouseEvent.getClickCount()>1) {
             int index = listView.getSelectionModel().getSelectedIndex();
             if (index>=0) {
                 Service.product = productList.get(index);
@@ -226,6 +229,7 @@ public class menuController {
                 service.loadScene("ProductView.fxml","Просмотр");
             }
         }
+
     }
 
     public void onOrder(ActionEvent actionEvent) throws IOException {

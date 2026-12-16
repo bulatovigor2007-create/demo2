@@ -34,6 +34,7 @@ public class spisokOrderController {
         if(Service.user.getRole().equals("Менеджер")){
             txtDate.setVisible(false);
             btnRemove.setVisible(false);
+
         }
 
 
@@ -90,12 +91,38 @@ public class spisokOrderController {
     public void onRemove(ActionEvent actionEvent) throws Exception {
         int index = listview.getSelectionModel().getSelectedIndex();
         Korzina model = arrayList.get(index);
-        int id = model.getId();
         dbHandler.DBConnection();
+        int number = Service.order.getNumber();
+        int modelId = model.getId();
+        String size = model.getSize() ;
+        String query1 =String.format ("select oi.id, oi.order_id, oi.stock_items_id \n" +
+                "            from order_items oi \n" +
+                "            inner join \"order\" o on o.order_id = oi.order_id \n" +
+                "            inner join stock_items si on si.id = oi.stock_items_id \n" +
+                "            inner join \"size\" s on s.id = si.\"size\"\n" +
+                "            where oi.id = %d",
+                model.getId());
+        ResultSet rs = dbHandler.insertQuery(query1);
+        int idOI = 1;
+        int idOrder = 1;
+        int idSI = 1;
+        if(rs.next()){
+            idOI = rs.getInt(1);
+            idOrder = rs.getInt(2);
+            idSI = rs.getInt(3);
+        }
+        rs.close();
         String query = String.format(" delete from order_items oi\n" +
-                " where oi.id = %d",id);
+                " where oi.id = %d",idOI);
         dbHandler.executeUpdate(query);
-
+        String query3 = String.format(" delete from \"order\" o\n" +
+                " where o.order_id = %d",idOrder);
+        dbHandler.executeUpdate(query3);
+        String query4 = String.format("  update stock_items si \n" +
+                        " set quantity = quantity + %d\n" +
+                        " where id = %d",model.getCount(),
+                idSI);
+        dbHandler.executeUpdate(query4);
 
         loadSpisok();
         loadListView();
